@@ -1,0 +1,12 @@
+$ pnpm run lint
+$ eslint src scripts public/js test eslint.config.js
+exit code: 0
+$ pnpm run typecheck
+$ tsc
+exit code: 0
+$ pnpm run format:check
+All matched files use Prettier code style!
+exit code: 0
+$ pnpm run build
+[build:js] 54 files, 422 KB minified -> public/dist/js/
+exit code: 0

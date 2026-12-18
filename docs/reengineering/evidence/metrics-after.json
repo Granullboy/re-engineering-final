@@ -1,0 +1,17 @@
+{
+  "modules": 193,
+  "api": {
+    "lines": 3028,
+    "routes": 110,
+    "fanOut": 67
+  },
+  "backups": {
+    "lines": 267,
+    "routes": 13,
+    "fanOut": 10
+  },
+  "cycles": {
+    "groups": 2,
+    "largest": 18
+  }
+}

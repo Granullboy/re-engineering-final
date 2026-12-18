@@ -1,0 +1,12 @@
+# Mutation: requireCap('backups') removed from POST /servers/:id/backups
+## Audit BEFORE the fix (file from the baseline)
+ℹ fail 0
+ℹ pass 1
+✔ every write route under /servers/:id carries a requireCap layer (1.852204ms)
+## Audit AFTER the fix
+    actual: [ 'POST /servers/:id/backups' ],
+  +   'POST /servers/:id/backups'
+ℹ fail 1
+ℹ pass 0
+✖ every write route under /servers/:id carries a requireCap layer (2.441472ms)
+✖ failing tests:

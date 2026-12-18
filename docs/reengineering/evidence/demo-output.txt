@@ -1,0 +1,27 @@
+
+> World before the backup
+  good world
+
+> POST /api/servers/srv_demo/backups
+  srv_demo-manual-2026-12-18-11-40-28-cWSq.zip (144 bytes)
+
+> GET /api/backups/:id/download
+  HTTP 200, 144 bytes
+
+> World after the damage
+  broken world
+
+> POST .../restore, world now
+  good world
+
+> Archives in the database
+  manual, pre-restore
+
+> Per-server limit 30 GB, yet all servers together use
+  90 GB
+
+> Preview of a 55 GB total limit (nothing deleted)
+  bk_Survival_1, bk_Survival_2, bk_Creative_1, bk_Modded_1
+
+> Limit applied
+  4 backups deleted, 50 GB used, every server keeps its newest one

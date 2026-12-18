@@ -1,0 +1,65 @@
+✔ serverScope is mounted on /servers/:id ahead of every per-server route (1.730125ms)
+✔ every write route under /servers/:id carries a requireCap layer (1.473795ms)
+✖ side-effecting GETs that used to be admin/operator-only now name a capability (1.071091ms)
+✔ every sub-router mounted under /servers/:id has a mount-level capability gate (3.875661ms)
+✔ page router: serverScope is mounted ahead of every /servers/:id page (0.458372ms)
+✔ sensitive per-server GETs name a capability: files tree, logs archive and bundle, events export (0.630542ms)
+✔ the wizard mount stays admin-only rather than capability-gated (0.304435ms)
+✖ the capability catalog names every gated route (the Permissions page cannot drift from enforcement) (3.454963ms)
+✔ every route that names its server in the body is either under /servers/:id or listed in BODY_SCOPED (2.932882ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 7
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 827.996728
+
+✖ failing tests:
+
+test at test/permissions-routes.test.js:67:1
+✖ side-effecting GETs that used to be admin/operator-only now name a capability (1.071091ms)
+  AssertionError [ERR_ASSERTION]: /backups/:backupId/download exists
+      at TestContext.<anonymous> (/home/abobaserv/msm/test/permissions-routes.test.js:70:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/permissions-routes.test.js:171:1
+✖ the capability catalog names every gated route (the Permissions page cannot drift from enforcement) (3.454963ms)
+  AssertionError [ERR_ASSERTION]: catalog entries that no route enforces
+  + actual - expected
+  
+  + [
+  +   'backups: POST /api/servers/:id/backups',
+  +   'backups: POST /api/servers/:id/backups/:backupId/restore'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (/home/abobaserv/msm/test/permissions-routes.test.js:230:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'backups: POST /api/servers/:id/backups', 'backups: POST /api/servers/:id/backups/:backupId/restore' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

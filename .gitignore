@@ -1,0 +1,26 @@
+# Application data (worlds, mods, backups, DB, generated secret - everything lives here).
+# Anchored to the repo root: website/src/data is source code.
+/data/
+
+node_modules/
+public/css/app.css
+public/dist/
+.env
+
+# CodeGraph index
+.codegraph/
+
+# Logs / editor / OS noise
+*.log
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Marketing site (website/): build output + Astro cache. Deployed by CI, never committed.
+website/dist/
+website/.astro/
+website/src/content/docs/docs/
+website/public/docs/
+website/src/generated/
+website/.translation-batch.json

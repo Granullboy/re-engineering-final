@@ -1,0 +1,17 @@
+✔ POST /servers/:id/backups creates an archive and reports it through the task (576.407244ms)
+✔ POST /servers/:id/backups/:backupId/restore brings the saved world back (309.371934ms)
+✔ restoring an unknown backup fails in the task and leaves the world alone (6.442682ms)
+✔ GET /backups/:backupId/download sends the archive under its own name (127.31276ms)
+✔ download answers 404 for an unknown backup and for one missing on disk (102.420511ms)
+✔ PATCH and DELETE /backups/:backupId rename and remove the archive (164.619301ms)
+✔ GET /backups/retention returns the defaults and the panel-wide policy (4.389267ms)
+✔ a viewer cannot create, restore, download, rename, delete or read the policy (138.113456ms)
+✔ an unknown server answers 404 on every server-scoped backup route (9.722186ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2068.400324

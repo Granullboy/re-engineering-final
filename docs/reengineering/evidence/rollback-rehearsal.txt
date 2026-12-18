@@ -1,0 +1,15 @@
+# Step 1: undo the new feature only
+[reengineering/backups-module 77d96a8] Revert "feat(backups): one size limit for the backups of all servers together"
+ 12 files changed, 29 insertions(+), 481 deletions(-)
+ℹ tests 107
+ℹ pass 107
+ℹ fail 0
+
+# Step 2: undo the extraction too
+[reengineering/backups-module 48d0527] Revert "refactor(api): move the backup and retention routes into routes/backups.js"
+ 9 files changed, 266 insertions(+), 405 deletions(-)
+$ git diff --stat 0c14a9f -- src views public   (empty = same as the original)
+lines in api.js: 3277
+ℹ tests 106
+ℹ pass 106
+ℹ fail 0
